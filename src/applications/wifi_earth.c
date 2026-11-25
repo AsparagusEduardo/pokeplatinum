@@ -439,7 +439,7 @@ BOOL WiFiEarth_Main(ApplicationManager *appMan, int *state)
         }
         break;
     case WIFI_EARTH_STATE_MENU_INPUT: {
-        uPtr choice = ListMenu_ProcessInput(wifiEarth->listMenu);
+        int choice = ListMenu_ProcessInput(wifiEarth->listMenu);
 
         if (choice == MENU_NOTHING_CHOSEN) {
             break;
@@ -496,7 +496,7 @@ BOOL WiFiEarth_Main(ApplicationManager *appMan, int *state)
         }
         break;
     case WIFI_EARTH_STATE_COUNTRY_INPUT: {
-        uPtr country = ListMenu_ProcessInput(wifiEarth->listMenu);
+        int country = ListMenu_ProcessInput(wifiEarth->listMenu);
 
         if (country == MENU_NOTHING_CHOSEN) {
             break;
@@ -540,7 +540,7 @@ BOOL WiFiEarth_Main(ApplicationManager *appMan, int *state)
         }
         break;
     case WIFI_EARTH_STATE_REGION_INPUT: {
-        uPtr region = ListMenu_ProcessInput(wifiEarth->listMenu);
+        int region = ListMenu_ProcessInput(wifiEarth->listMenu);
 
         if (region == MENU_NOTHING_CHOSEN) {
             break;
