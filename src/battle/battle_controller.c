@@ -1286,12 +1286,7 @@ void BattleController_EmitPlayStatusEffect(BattleSystem *battleSys, BattleContex
 {
     MoveAnimation animation;
 
-    #ifdef SDK_BUILD_ARM
-    BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 1, secondaryAnimID, battler, battler, NULL);
-    #else
-    BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 1, secondaryAnimID, battler, battler, 0);
-    #endif
-
+    BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 1, secondaryAnimID, battler, battler, MOVE_NONE);
     SendMessage(battleSys, COMM_RECIPIENT_CLIENT, battler, &animation, sizeof(MoveAnimation));
 }
 
@@ -1308,12 +1303,7 @@ void BattleController_EmitPlayStatusEffectAToD(BattleSystem *battleSys, BattleCo
 {
     MoveAnimation animation;
 
-    #ifdef SDK_BUILD_ARM
-    BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 1, secondaryAnimID, attacker, defender, NULL);
-    #else
-    BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 1, secondaryAnimID, attacker, defender, 0);
-    #endif
-
+    BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 1, secondaryAnimID, attacker, defender, MOVE_NONE);
     SendMessage(battleSys, COMM_RECIPIENT_CLIENT, attacker, &animation, sizeof(MoveAnimation));
 }
 
