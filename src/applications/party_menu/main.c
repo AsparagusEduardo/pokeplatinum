@@ -2437,17 +2437,9 @@ static u8 HandleWindowInputEvent(PartyMenuApplication *application, int *partyMe
     #endif
 
     switch (v0) {
-    #ifdef SDK_PORT
-    case 0xffffffffffffffff:
-    #else
-    case 0xffffffff:
-    #endif
+    case MENU_NOTHING_CHOSEN:
         break;
-    #ifdef SDK_PORT
-    case 0xfffffffffffffffe:
-    #else
-    case 0xfffffffe:
-    #endif
+    case MENU_CANCEL:
         Window_EraseMessageBox(&application->windows[33], 1);
         PartyMenu_ClearContextWindow(application);
 
