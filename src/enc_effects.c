@@ -115,7 +115,7 @@ static u32 EncEffects_BGMForPair(u32 effectPairID, const FieldBattleDTO *dto);
 static u32 EncEffects_TrainerClassEffect(u32 trainerClass);
 static u32 EncEffects_WildPokemonEffect(Party *wildParty, int mapHeaderID);
 
-inline BOOL EncEffects_Galactic(u32 effect)
+static inline BOOL EncEffects_Galactic(u32 effect)
 {
     return (effect == ENCEFF_GALACTIC_GRUNT)
         || (effect == ENCEFF_GALACTIC_CMDR)

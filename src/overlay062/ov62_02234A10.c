@@ -30,8 +30,6 @@
 static void ov62_02234A10(UnkStruct_0208C06C *param0);
 static void ov62_02234A90(UnkStruct_0208C06C *param0);
 static BOOL ov62_02234AB4(UnkStruct_0208C06C *param0);
-static BOOL ov62_02234CDC(UnkStruct_0208C06C *param0);
-static BOOL ov62_02234EF8(UnkStruct_0208C06C *param0);
 static BOOL ov62_02234FCC(UnkStruct_0208C06C *param0);
 BOOL ov62_02235008(UnkStruct_0208C06C *param0);
 
