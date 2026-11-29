@@ -1800,7 +1800,7 @@ void dummy_0226846C(HealthBox *healthbox)
     return;
 }
 
-void Healthbox_StartBobAnimation(HealthBox *healthbox)
+static void Healthbox_StartBobAnimation(HealthBox *healthbox)
 {
     if (healthbox->bobbingAnimTask != NULL) {
         return;
@@ -1810,7 +1810,7 @@ void Healthbox_StartBobAnimation(HealthBox *healthbox)
     healthbox->bobbingAnimTask = SysTask_Start(Healthbox_Task_Bob, healthbox, 1010);
 }
 
-void Healthbox_StopBobAnimation(HealthBox *healthbox)
+static void Healthbox_StopBobAnimation(HealthBox *healthbox)
 {
     if (healthbox->bobbingAnimTask != NULL) {
         SysTask_Done(healthbox->bobbingAnimTask);
