@@ -25,7 +25,6 @@
 #include "unk_02069BE0.h"
 #include "unk_020EDBAC.h"
 
-
 #include "res/sound/pl_sound_data.naix"
 
 typedef struct MoveAnimData {

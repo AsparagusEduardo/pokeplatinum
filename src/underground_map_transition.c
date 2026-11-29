@@ -152,7 +152,7 @@ enum EmergeFromHoleState {
 
 static UndergroundMapTransitionContext *UndergroundMapTransition_StartTransitionTask(SysTaskFunc func, FieldSystem *fieldSystem, NNS_G2D_VRAM_TYPE vramType);
 static void UndergroundMapTransition_EndTransitionTask(SysTask *sysTask, UndergroundMapTransitionContext *ctx);
-void UndergroundMapTransition_InitSprites(UGMapTransitionSpriteData *spriteData, enum Gender playerGender, NNS_G2D_VRAM_TYPE vramType);
+static void UndergroundMapTransition_InitSprites(UGMapTransitionSpriteData *spriteData, enum Gender playerGender, NNS_G2D_VRAM_TYPE vramType);
 static void UndergroundMapTransition_FreeSpriteData(UGMapTransitionSpriteData *spriteData);
 static void UndergroundMapTransition_InitAnim(UndergroundMapTransitionContext *ctx, UGMapTransitionAnimManager *animManager, int anim);
 static void UndergroundMapTransition_FreeCurrentAnim(UGMapTransitionAnimManager *animManager);
@@ -465,10 +465,7 @@ static void UndergroundMapTransition_EndTransitionTask(SysTask *sysTask, Undergr
     SysTask_FinishAndFreeParam(sysTask);
 }
 
-#ifdef SDK_BUILD_ARM
-static 
-#endif
-void UndergroundMapTransition_InitSprites(UGMapTransitionSpriteData *spriteData, enum Gender playerGender, NNS_G2D_VRAM_TYPE vramType)
+static void UndergroundMapTransition_InitSprites(UGMapTransitionSpriteData *spriteData, enum Gender playerGender, NNS_G2D_VRAM_TYPE vramType)
 {
     UGMapTransitionSpriteData_Init(spriteData);
     UndergroundMapTransition_LoadSpriteResources(spriteData, playerGender, vramType);

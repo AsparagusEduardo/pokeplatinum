@@ -1361,10 +1361,7 @@ void *sub_0203E1AC(FieldSystem *fieldSystem, int param1, int param2)
     return (void *)v0;
 }
 
-#ifdef SDK_BUILD_ARM
-static 
-#endif
-const ApplicationManagerTemplate Unk_020EA328 = {
+static const ApplicationManagerTemplate Unk_020EA328 = {
     WiFiEarth_Init,
     WiFiEarth_Main,
     WiFiEarth_Exit,
