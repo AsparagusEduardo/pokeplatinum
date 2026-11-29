@@ -101,8 +101,8 @@ static u16 ConvertRodTypeToRodItem(enum EncounterFishingRodType rodType);
 static BOOL IsDoneFishing(SysTask *task);
 static int HasCaughtFish(SysTask *task);
 
-BOOL (*const sFishingActions[])(FishingTask *, PlayerAvatar *, MapObject *);
-const int sRodTypeHookTimingWindow[];
+static BOOL (*const sFishingActions[])(FishingTask *, PlayerAvatar *, MapObject *);
+static const int sRodTypeHookTimingWindow[];
 
 void *FishingContext_Init(FieldSystem *fieldSystem, enum HeapID heapID, enum EncounterFishingRodType rodType)
 {
@@ -461,10 +461,7 @@ static BOOL FishingTask_FinishFishing(FishingTask *fishingTask, PlayerAvatar *pl
     return FALSE;
 }
 
-#ifdef SDK_BUILD_ARM
-static
-#endif
-BOOL (*const sFishingActions[])(FishingTask *, PlayerAvatar *, MapObject *) = {
+static BOOL (*const sFishingActions[])(FishingTask *, PlayerAvatar *, MapObject *) = {
     [FUNC_FishingTask_Start] = FishingTask_Start,
     [FUNC_FishingTask_PreparePlayerAvatar] = FishingTask_PreparePlayerAvatar,
     [FUNC_FishingTask_CastRod] = FishingTask_CastRod,
@@ -574,10 +571,7 @@ static u16 ConvertRodTypeToRodItem(enum EncounterFishingRodType rodType)
     }
 }
 
-#ifdef SDK_BUILD_ARM
-static
-#endif
-const int sRodTypeHookTimingWindow[] = {
+static const int sRodTypeHookTimingWindow[] = {
     [FISHING_TYPE_OLD_ROD] = 45,
     [FISHING_TYPE_GOOD_ROD] = 30,
     [FISHING_TYPE_SUPER_ROD] = 15
