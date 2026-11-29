@@ -58,8 +58,8 @@ static void ov5_021F1554(UnkStruct_ov5_021F1388 *param0, int param1);
 
 static const OverworldAnimManagerFuncs Unk_ov5_022002AC;
 static const OverworldAnimManagerFuncs Unk_ov5_02200298;
-const VecFx32 Unk_ov5_022002E4[];
-const fx32 Unk_ov5_02200284[];
+static const VecFx32 Unk_ov5_022002E4[];
+static const fx32 Unk_ov5_02200284[];
 static const int Unk_ov5_02200278[3];
 
 void *ov5_021F134C(FieldEffectManager *param0)
@@ -371,10 +371,7 @@ static const OverworldAnimManagerFuncs Unk_ov5_02200298 = {
     ov5_021F176C
 };
 
-#ifdef SDK_BUILD_ARM
-static
-#endif
-const VecFx32 Unk_ov5_022002E4[] = {
+static const VecFx32 Unk_ov5_022002E4[] = {
     { FX32_ONE, FX32_ONE, FX32_ONE },
     { FX32_ONE + (FX32_ONE / 4), FX32_ONE, FX32_ONE + (FX32_ONE / 4) },
     { FX32_ONE + (FX32_ONE / 4), FX32_ONE, FX32_ONE },
@@ -382,10 +379,7 @@ const VecFx32 Unk_ov5_022002E4[] = {
     { FX32_ONE - (FX32_ONE / 8), FX32_ONE, FX32_ONE - (FX32_ONE / 8) }
 };
 
-#ifdef SDK_BUILD_ARM
-static
-#endif
-const fx32 Unk_ov5_02200284[] = {
+static const fx32 Unk_ov5_02200284[] = {
     FX32_ONE * 14,
     FX32_ONE * 18,
     FX32_ONE * 18,
