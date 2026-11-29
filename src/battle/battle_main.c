@@ -451,8 +451,8 @@ void BattleSystem_SetupBattleScreen(BattleSystem *battleSys)
 
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_NONE, 0);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, 0);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_NONE, FALSE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, FALSE);
 
     GXLayers_TurnBothDispOn();
 
@@ -905,8 +905,8 @@ static void BattleMain_InitBattleGraphics(BattleSystem *battleSys, BgConfig *bgC
 
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_NONE, 0);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, 0);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_NONE, FALSE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, FALSE);
 
     GXLayers_TurnBothDispOn();
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_OBJ, TRUE);
