@@ -3627,7 +3627,7 @@ static void Task_TrainerShowMoveSelectMenu(SysTask *task, void *data)
 
         action = validMoves[BattleSystem_RandNext(moveSelectMenuData->battleSys) % validMovesCount];
 
-        BattleContext_Set(moveSelectMenuData->battleSys, battleCtx, 11, moveSelectMenuData->battler, BattleSystem_Defender(moveSelectMenuData->battleSys, battleCtx, moveSelectMenuData->battler, moveSelectMenuData->moves[action - 1], 1, 0));
+        BattleContext_Set(moveSelectMenuData->battleSys, battleCtx, 11, moveSelectMenuData->battler, BattleSystem_Defender(moveSelectMenuData->battleSys, battleCtx, moveSelectMenuData->battler, moveSelectMenuData->moves[action - 1], 1, RANGE_SINGLE_TARGET));
     }
 
     BattleController_EmitSelectedMove(moveSelectMenuData->battleSys, moveSelectMenuData->battler, action);

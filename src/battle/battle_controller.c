@@ -1033,12 +1033,7 @@ void BattleController_EmitPlayMoveAnimation(BattleSystem *battleSys, BattleConte
 {
     MoveAnimation animation;
 
-    #ifdef SDK_BUILD_ARM
-    BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 0, NULL, battleCtx->attacker, battleCtx->defender, move);
-    #else
     BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 0, 0, battleCtx->attacker, battleCtx->defender, move);
-    #endif
-
     SendMessage(battleSys, COMM_RECIPIENT_CLIENT, battleCtx->attacker, &animation, sizeof(MoveAnimation));
 }
 
@@ -1055,12 +1050,7 @@ void BattleController_EmitPlayMoveAnimationA2D(BattleSystem *battleSys, BattleCo
 {
     MoveAnimation animation;
 
-    #ifdef SDK_BUILD_ARM
-    BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 0, NULL, attacker, defender, move);
-    #else
     BattleController_SetMoveAnimation(battleSys, battleCtx, &animation, 0, 0, attacker, defender, move);
-    #endif
-
     SendMessage(battleSys, COMM_RECIPIENT_CLIENT, attacker, &animation, sizeof(MoveAnimation));
 }
 
