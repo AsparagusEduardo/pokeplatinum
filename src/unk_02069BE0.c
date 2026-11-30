@@ -71,9 +71,9 @@ static int sub_02069FE8(MapObject *mapObj, UnkStruct_02069F48 *param1);
 static int sub_0206A034(MapObject *mapObj, UnkStruct_02069F48 *param1);
 static int sub_0206A630(MapObject *mapObj, UnkStruct_0206A47C *param1, int param2);
 
-int (*const Unk_020EF8D4[])(MapObject *, UnkStruct_02069CA8 *);
-int (*const Unk_020EF8EC[])(MapObject *, UnkStruct_02069F48 *);
-int (*const Unk_020EF8DC[])(MapObject *, UnkStruct_0206A0BC *);
+static int (*const Unk_020EF8D4[])(MapObject *, UnkStruct_02069CA8 *);
+static int (*const Unk_020EF8EC[])(MapObject *, UnkStruct_02069F48 *);
+static int (*const Unk_020EF8DC[])(MapObject *, UnkStruct_0206A0BC *);
 
 void sub_02069BE0(MapObject *mapObj)
 {
@@ -133,10 +133,7 @@ static int sub_02069C8C(MapObject *mapObj, UnkStruct_02069CA8 *param1)
     return 0;
 }
 
-#ifdef SDK_BUILD_ARM
-static 
-#endif
-int (*const Unk_020EF8D4[])(MapObject *, UnkStruct_02069CA8 *) = {
+static int (*const Unk_020EF8D4[])(MapObject *, UnkStruct_02069CA8 *) = {
     sub_02069C48,
     sub_02069C8C
 };
@@ -305,10 +302,7 @@ static int sub_02069E98(MapObject *mapObj, UnkStruct_02069F48 *param1)
     return 0;
 }
 
-#ifdef SDK_BUILD_ARM
-static 
-#endif
-int (*const Unk_020EF8EC[])(MapObject *, UnkStruct_02069F48 *) = {
+static int (*const Unk_020EF8EC[])(MapObject *, UnkStruct_02069F48 *) = {
     sub_02069E5C,
     sub_02069E98
 };
@@ -523,10 +517,7 @@ static int sub_0206A1DC(MapObject *mapObj, UnkStruct_0206A0BC *param1)
     return 0;
 }
 
-#ifdef SDK_BUILD_ARM
-static 
-#endif
-int (*const Unk_020EF8DC[])(MapObject *, UnkStruct_0206A0BC *) = {
+static int (*const Unk_020EF8DC[])(MapObject *, UnkStruct_0206A0BC *) = {
     sub_0206A1AC,
     sub_0206A1DC
 };
