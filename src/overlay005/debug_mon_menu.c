@@ -18,9 +18,11 @@
 #include "field/field_system.h"
 #include "overlay005/debug_menu.h"
 #include "overlay006/hm_cut_in.h"
+#include "savedata/save_table.h"
 
 #include "field_map_change.h"
 #include "field_system.h"
+#include "math_util.h"
 #include "message.h"
 #include "move_table.h"
 #include "party.h"
@@ -30,6 +32,8 @@
 #include "sound_playback.h"
 #include "string_gf.h"
 #include "sys_task.h"
+#include "sys_task_extensions.h"
+#include "sys_task_manager.h"
 #include "system.h"
 #include "text.h"
 #include "unk_0203D1B8.h"
@@ -279,7 +283,7 @@ void DebugMonMenu_New(FieldSystem *fieldSystem, enum DebugMonMenuMode mode)
     monMenu->mode = mode;
     monMenu->msgLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_DEBUG_MON_MENU, HEAP_ID_APPLICATION);
     monMenu->strTemplate = StringTemplate_Default(HEAP_ID_APPLICATION);
-    monMenu->arrow = ColoredArrow_New(HEAP_ID_APPLICATION);
+    monMenu->arrow = MenuCursor_New(HEAP_ID_APPLICATION);
     monMenu->partySlot = 0;
 
     BgConfig *bgConfig = FieldSystem_GetBgConfig(fieldSystem);
@@ -525,7 +529,7 @@ static void DebugMonMenu_Free(DebugMonMenu *monMenu)
 
     MessageLoader_Free(monMenu->msgLoader);
     StringTemplate_Free(monMenu->strTemplate);
-    ColoredArrow_Free(monMenu->arrow);
+    MenuCursor_Free(monMenu->arrow);
 }
 
 static void DebugMonMenu_PrintString(Window *window, MessageLoader *msgLoader, u32 entryID, u32 x, u32 y, u32 delay, u32 color)
@@ -571,7 +575,7 @@ static void DebugMonMenu_DisplayCursor(DebugMonMenu *monMenu, u8 mode)
 
     switch (mode) {
     case DMV_DIR_NONE:
-        ColoredArrow_Print(monMenu->arrow, &monMenu->mainWindow, 0, monMenu->cursor * LINE_SPACING);
+        MenuCursor_Print(monMenu->arrow, &monMenu->mainWindow, 0, monMenu->cursor * LINE_SPACING);
         Window_ScheduleCopyToVRAM(&monMenu->mainWindow);
         break;
 
@@ -579,7 +583,7 @@ static void DebugMonMenu_DisplayCursor(DebugMonMenu *monMenu, u8 mode)
         if (monMenu->cursor < sDebugMonMenuPages[monMenu->page].count - 1) {
             Window_FillRectWithColor(&monMenu->mainWindow, DEBUG_COLOR_WHITE, 0, monMenu->cursor * LINE_SPACING, 12, 16);
             monMenu->cursor++;
-            ColoredArrow_Print(monMenu->arrow, &monMenu->mainWindow, 0, monMenu->cursor * LINE_SPACING);
+            MenuCursor_Print(monMenu->arrow, &monMenu->mainWindow, 0, monMenu->cursor * LINE_SPACING);
             Window_ScheduleCopyToVRAM(&monMenu->mainWindow);
         }
         break;
@@ -588,7 +592,7 @@ static void DebugMonMenu_DisplayCursor(DebugMonMenu *monMenu, u8 mode)
         if (monMenu->cursor > 0) {
             Window_FillRectWithColor(&monMenu->mainWindow, DEBUG_COLOR_WHITE, 0, monMenu->cursor * LINE_SPACING, 12, 16);
             monMenu->cursor--;
-            ColoredArrow_Print(monMenu->arrow, &monMenu->mainWindow, 0, monMenu->cursor * LINE_SPACING);
+            MenuCursor_Print(monMenu->arrow, &monMenu->mainWindow, 0, monMenu->cursor * LINE_SPACING);
             Window_ScheduleCopyToVRAM(&monMenu->mainWindow);
         }
         break;

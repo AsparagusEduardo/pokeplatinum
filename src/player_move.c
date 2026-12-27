@@ -31,6 +31,7 @@
 #include "system.h"
 #include "terrain_collision_manager.h"
 #include "unk_020655F4.h"
+#include "vars_flags.h"
 
 typedef BOOL (*TileBehaviorFunc)(u8);
 

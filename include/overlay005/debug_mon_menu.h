@@ -103,7 +103,7 @@ typedef struct DebugMonMenu {
     Window titleWindow;
     MessageLoader *msgLoader;
     StringTemplate *strTemplate;
-    ColoredArrow *arrow;
+    MenuCursor *arrow;
     DebugMon mon;
     enum DebugMonMenuState state;
     u32 mode;

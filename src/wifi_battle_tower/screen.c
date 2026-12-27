@@ -406,10 +406,10 @@ static int WifiBattleTower_State_InitialPrompt(WifiBattleTowerAppState *appState
 
 static int WifiBattleTower_State_InitialYesNoMenu(WifiBattleTowerAppState *appState)
 {
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
-    if (menuSelection != 0xffffffff) {
-        if (menuSelection == 0xfffffffe) {
+    if (menuSelection != MENU_NOTHING_CHOSEN) {
+        if (menuSelection == MENU_CANCEL) {
             CommManager_EndGlobalWifi();
             WifiBattleTower_SetExitMode(appState, 0, 0);
             appState->state = BT_STATE_END_SESSION;
@@ -433,10 +433,10 @@ static int WifiBattleTower_State_ConnectedPrompt(WifiBattleTowerAppState *appSta
 
 static int WifiBattleTower_State_ConnectedYesNoMenu(WifiBattleTowerAppState *appState)
 {
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
-    if (menuSelection != 0xffffffff) {
-        if (menuSelection == 0xfffffffe) {
+    if (menuSelection != MENU_NOTHING_CHOSEN) {
+        if (menuSelection == MENU_CANCEL) {
             if (!DWC_CheckInet()) {
                 appState->state = BT_STATE_INITIAL_PROMPT;
             } else {
@@ -1336,10 +1336,10 @@ static int WifiBattleTower_State_ExitPrompt(WifiBattleTowerAppState *appState)
 
 static int WifiBattleTower_State_ExitYesNo(WifiBattleTowerAppState *appState)
 {
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
-    if (menuSelection != 0xffffffff) {
-        if (menuSelection == 0xfffffffe) {
+    if (menuSelection != MENU_NOTHING_CHOSEN) {
+        if (menuSelection == MENU_CANCEL) {
             appState->state = BT_STATE_SELECT_OPPONENT_PROMPT;
         } else {
             appState->state = BT_STATE_GOODBYE_PROMPT;
@@ -1360,10 +1360,10 @@ static int WifiBattleTower_State_ExitMatchListPrompt(WifiBattleTowerAppState *ap
 
 static int WifiBattleTower_State_ExitMatchListYesNo(WifiBattleTowerAppState *appState)
 {
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
-    if (menuSelection != 0xffffffff) {
-        if (menuSelection == 0xfffffffe) {
+    if (menuSelection != MENU_NOTHING_CHOSEN) {
+        if (menuSelection == MENU_CANCEL) {
             appState->state = BT_STATE_SELECT_RANK_PROMPT;
         } else {
             appState->state = BT_STATE_GOODBYE_PROMPT;
@@ -1418,10 +1418,10 @@ static int WifiBattleTower_State_EndSession(WifiBattleTowerAppState *appState)
 
 static int WifiBattleTower_State_DisconnectYesNo(WifiBattleTowerAppState *appState)
 {
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
-    if (menuSelection != 0xffffffff) {
-        if (menuSelection == 0xfffffffe) {
+    if (menuSelection != MENU_NOTHING_CHOSEN) {
+        if (menuSelection == MENU_CANCEL) {
             appState->state = BT_STATE_INITIAL_PROMPT;
         } else {
             appState->state = BT_STATE_GOODBYE_PROMPT;
