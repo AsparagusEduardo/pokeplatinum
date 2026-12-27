@@ -5,7 +5,7 @@
 
 typedef void (*PartyMenuAction)(PartyMenuApplication *application, int *partyMenuState);
 
-u32 PartyMenu_GetAction(u8 action);
+MenuSelection PartyMenu_GetAction(u8 action);
 void PartyMenu_ClearContextWindow(PartyMenuApplication *application);
 
 void PartyMenu_ResetCursor(PartyMenuApplication *application);
