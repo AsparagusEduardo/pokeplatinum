@@ -252,7 +252,7 @@ enum TrainerClassFilesTypes {
     TRAINER_CLASS_NUM_FILETYPES,
 };
 
-static void sub_02073E18(BoxPokemon *boxMon, int monSpecies, int monLevel, int monIVs, BOOL useMonPersonalityParam, u32 monPersonality, int monOTIDSource, u32 monOTID);
+static void BoxPokemon_InitWith(BoxPokemon *boxMon, int species, int level, int monIVs, BOOL usePersonalityParam, u32 personality, int monOTIDSource, u32 monOTID);
 static u32 Pokemon_GetDataInternal(Pokemon *mon, enum PokemonDataParam param, void *dest);
 static u32 BoxPokemon_GetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest);
 static void Pokemon_SetDataInternal(Pokemon *mon, enum PokemonDataParam param, const void *value);
@@ -378,14 +378,14 @@ BOOL BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, BOOL encrypt)
     return wasEncrypted;
 }
 
-void Pokemon_InitWith(Pokemon *mon, int monSpecies, int monLevel, int monIVs, BOOL useMonPersonalityParam, u32 monPersonality, int monOTIDSource, u32 monOTID)
+void Pokemon_InitWith(Pokemon *mon, int species, int level, int monIVs, BOOL usePersonalityParam, u32 personality, int otIDSource, u32 otID)
 {
     Pokemon_Init(mon);
 
-    sub_02073E18(&mon->box, monSpecies, monLevel, monIVs, useMonPersonalityParam, monPersonality, monOTIDSource, monOTID);
+    BoxPokemon_InitWith(&mon->box, species, level, monIVs, usePersonalityParam, personality, otIDSource, otID);
     Pokemon_EncryptData(&mon->party, sizeof(PartyPokemon), 0);
     Pokemon_EncryptData(&mon->party, sizeof(PartyPokemon), mon->box.personality);
-    Pokemon_SetValue(mon, MON_DATA_LEVEL, &monLevel);
+    Pokemon_SetValue(mon, MON_DATA_LEVEL, &level);
 
     Mail *mail = Mail_New(HEAP_ID_SYSTEM);
 
@@ -395,51 +395,51 @@ void Pokemon_InitWith(Pokemon *mon, int monSpecies, int monLevel, int monIVs, BO
     u32 zero = 0;
     Pokemon_SetValue(mon, MON_DATA_BALL_CAPSULE_ID, &zero);
 
-    BallCapsule v2;
-    MI_CpuClearFast(&v2, sizeof(BallCapsule));
+    BallCapsule capsule;
+    MI_CpuClearFast(&capsule, sizeof(BallCapsule));
 
-    Pokemon_SetValue(mon, MON_DATA_BALL_CAPSULE, &v2);
+    Pokemon_SetValue(mon, MON_DATA_BALL_CAPSULE, &capsule);
     Pokemon_CalcLevelAndStats(mon);
 }
 
-static void sub_02073E18(BoxPokemon *boxMon, int monSpecies, int monLevel, int monIVs, BOOL useMonPersonalityParam, u32 monPersonality, int monOTIDSource, u32 monOTID)
+static void BoxPokemon_InitWith(BoxPokemon *boxMon, int species, int level, int monIVs, BOOL usePersonalityParam, u32 personality, int otIDSource, u32 otID)
 {
     BoxPokemon_Init(boxMon);
 
     BOOL reencrypt = BoxPokemon_EnterDecryptionContext(boxMon);
 
-    if (!useMonPersonalityParam) {
-        monPersonality = (LCRNG_Next() | (LCRNG_Next() << 16));
+    if (!usePersonalityParam) {
+        personality = (LCRNG_Next() | (LCRNG_Next() << 16));
     }
 
-    BoxPokemon_SetValue(boxMon, MON_DATA_PERSONALITY, &monPersonality);
+    BoxPokemon_SetValue(boxMon, MON_DATA_PERSONALITY, &personality);
 
-    if (monOTIDSource == OTID_NOT_SHINY) {
+    if (otIDSource == OTID_NOT_SHINY) {
         do {
-            monOTID = (LCRNG_Next() | (LCRNG_Next() << 16));
-        } while (Pokemon_InlineIsPersonalityShiny(monOTID, monPersonality));
-    } else if (monOTIDSource != OTID_SET) {
-        monOTID = 0;
+            otID = (LCRNG_Next() | (LCRNG_Next() << 16));
+        } while (Pokemon_InlineIsPersonalityShiny(otID, personality));
+    } else if (otIDSource != OTID_SET) {
+        otID = 0;
     }
 
-    BoxPokemon_SetValue(boxMon, MON_DATA_OT_ID, &monOTID);
+    BoxPokemon_SetValue(boxMon, MON_DATA_OT_ID, &otID);
     BoxPokemon_SetValue(boxMon, MON_DATA_LANGUAGE, &gGameLanguage);
-    BoxPokemon_SetValue(boxMon, MON_DATA_SPECIES, &monSpecies);
+    BoxPokemon_SetValue(boxMon, MON_DATA_SPECIES, &species);
     BoxPokemon_SetValue(boxMon, MON_DATA_SPECIES_NAME, NULL);
 
-    u32 v1, v2; // TODO rename, these are used/reused as temp vars through the whole function.
+    u32 value1, value2;
 
-    v1 = Pokemon_GetSpeciesBaseExpAt(monSpecies, monLevel);
-    BoxPokemon_SetValue(boxMon, MON_DATA_EXPERIENCE, &v1);
+    value1 = Pokemon_GetSpeciesBaseExpAt(species, level);
+    BoxPokemon_SetValue(boxMon, MON_DATA_EXPERIENCE, &value1);
 
-    v1 = SpeciesData_GetSpeciesValue(monSpecies, SPECIES_DATA_BASE_FRIENDSHIP);
-    BoxPokemon_SetValue(boxMon, MON_DATA_FRIENDSHIP, &v1);
+    value1 = SpeciesData_GetSpeciesValue(species, SPECIES_DATA_BASE_FRIENDSHIP);
+    BoxPokemon_SetValue(boxMon, MON_DATA_FRIENDSHIP, &value1);
 
-    BoxPokemon_SetValue(boxMon, MON_DATA_MET_LEVEL, &monLevel);
+    BoxPokemon_SetValue(boxMon, MON_DATA_MET_LEVEL, &level);
     BoxPokemon_SetValue(boxMon, MON_DATA_MET_GAME, &gGameVersion);
 
-    v1 = ITEM_POKE_BALL;
-    BoxPokemon_SetValue(boxMon, MON_DATA_POKEBALL, &v1);
+    value1 = ITEM_POKE_BALL;
+    BoxPokemon_SetValue(boxMon, MON_DATA_POKEBALL, &value1);
 
     if (monIVs < INIT_IVS_RANDOM) {
         BoxPokemon_SetValue(boxMon, MON_DATA_HP_IV, &monIVs);
@@ -449,82 +449,81 @@ static void sub_02073E18(BoxPokemon *boxMon, int monSpecies, int monLevel, int m
         BoxPokemon_SetValue(boxMon, MON_DATA_SPATK_IV, &monIVs);
         BoxPokemon_SetValue(boxMon, MON_DATA_SPDEF_IV, &monIVs);
     } else {
-        v1 = LCRNG_Next();
-        v2 = (v1 & (0x1f << 0)) >> 0;
-        BoxPokemon_SetValue(boxMon, MON_DATA_HP_IV, &v2);
+        value1 = LCRNG_Next();
+        value2 = (value1 & (0x1f << 0)) >> 0;
+        BoxPokemon_SetValue(boxMon, MON_DATA_HP_IV, &value2);
 
-        v2 = (v1 & (0x1f << 5)) >> 5;
-        BoxPokemon_SetValue(boxMon, MON_DATA_ATK_IV, &v2);
+        value2 = (value1 & (0x1f << 5)) >> 5;
+        BoxPokemon_SetValue(boxMon, MON_DATA_ATK_IV, &value2);
 
-        v2 = (v1 & (0x1f << 10)) >> 10;
-        BoxPokemon_SetValue(boxMon, MON_DATA_DEF_IV, &v2);
+        value2 = (value1 & (0x1f << 10)) >> 10;
+        BoxPokemon_SetValue(boxMon, MON_DATA_DEF_IV, &value2);
 
-        v1 = LCRNG_Next();
-        v2 = (v1 & (0x1f << 0)) >> 0;
-        BoxPokemon_SetValue(boxMon, MON_DATA_SPEED_IV, &v2);
+        value1 = LCRNG_Next();
+        value2 = (value1 & (0x1f << 0)) >> 0;
+        BoxPokemon_SetValue(boxMon, MON_DATA_SPEED_IV, &value2);
 
-        v2 = (v1 & (0x1f << 5)) >> 5;
-        BoxPokemon_SetValue(boxMon, MON_DATA_SPATK_IV, &v2);
+        value2 = (value1 & (0x1f << 5)) >> 5;
+        BoxPokemon_SetValue(boxMon, MON_DATA_SPATK_IV, &value2);
 
-        v2 = (v1 & (0x1f << 10)) >> 10;
-        BoxPokemon_SetValue(boxMon, MON_DATA_SPDEF_IV, &v2);
+        value2 = (value1 & (0x1f << 10)) >> 10;
+        BoxPokemon_SetValue(boxMon, MON_DATA_SPDEF_IV, &value2);
     }
 
-    v1 = SpeciesData_GetSpeciesValue(monSpecies, SPECIES_DATA_ABILITY_1);
-    v2 = SpeciesData_GetSpeciesValue(monSpecies, SPECIES_DATA_ABILITY_2);
+    value1 = SpeciesData_GetSpeciesValue(species, SPECIES_DATA_ABILITY_1);
+    value2 = SpeciesData_GetSpeciesValue(species, SPECIES_DATA_ABILITY_2);
 
-    if (v2 != ABILITY_NONE) {
-        if (monPersonality & 1) {
-            BoxPokemon_SetValue(boxMon, MON_DATA_ABILITY, &v2);
+    if (value2 != ABILITY_NONE) {
+        if (personality & 1) {
+            BoxPokemon_SetValue(boxMon, MON_DATA_ABILITY, &value2);
         } else {
-            BoxPokemon_SetValue(boxMon, MON_DATA_ABILITY, &v1);
+            BoxPokemon_SetValue(boxMon, MON_DATA_ABILITY, &value1);
         }
     } else {
-        BoxPokemon_SetValue(boxMon, MON_DATA_ABILITY, &v1);
+        BoxPokemon_SetValue(boxMon, MON_DATA_ABILITY, &value1);
     }
 
-    v1 = BoxPokemon_GetGender(boxMon);
+    value1 = BoxPokemon_GetGender(boxMon);
 
-    BoxPokemon_SetValue(boxMon, MON_DATA_GENDER, &v1);
+    BoxPokemon_SetValue(boxMon, MON_DATA_GENDER, &value1);
     BoxPokemon_SetDefaultMoves(boxMon);
     BoxPokemon_ExitDecryptionContext(boxMon, reencrypt);
 }
 
-void sub_02074044(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 monNature)
+void Pokemon_InitWithNature(Pokemon *mon, u16 species, u8 level, u8 monIVs, u8 nature)
 {
-    u32 monPersonality;
+    u32 personality;
 
     do {
-        monPersonality = (LCRNG_Next() | (LCRNG_Next() << 16));
-    } while (monNature != Pokemon_GetNatureOf(monPersonality));
+        personality = (LCRNG_Next() | (LCRNG_Next() << 16));
+    } while (nature != Pokemon_GetNatureOf(personality));
 
-    Pokemon_InitWith(mon, monSpecies, monLevel, monIVs, TRUE, monPersonality, OTID_NOT_SET, 0);
+    Pokemon_InitWith(mon, species, level, monIVs, TRUE, personality, OTID_NOT_SET, 0);
 }
 
-void sub_02074088(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 gender, u8 nature, u8 param6)
+void Pokemon_InitWithGenderNatureLetter(Pokemon *mon, u16 species, u8 level, u8 monIVs, u8 gender, u8 nature, u8 letter)
 {
-    u32 monPersonality;
+    u32 personality;
     u16 unownLetter;
 
-    // TODO enum value
-    if (param6 && param6 < 29) {
+    if (letter && letter < UNOWN_FORM_COUNT + 1) {
         do {
-            monPersonality = (LCRNG_Next() | (LCRNG_Next() << 16));
-            unownLetter = (((monPersonality & 0x3000000) >> 18) | ((monPersonality & 0x30000) >> 12) | ((monPersonality & 0x300) >> 6) | (monPersonality & 0x3)) % 28;
-        } while (nature != Pokemon_GetNatureOf(monPersonality) || gender != Pokemon_GetGenderOf(monSpecies, monPersonality) || unownLetter != param6 - 1);
+            personality = (LCRNG_Next() | (LCRNG_Next() << 16));
+            unownLetter = Personality_GetUnownLetter(personality);
+        } while (nature != Pokemon_GetNatureOf(personality) || gender != Pokemon_GetGenderOf(species, personality) || unownLetter != letter - 1);
     } else {
-        monPersonality = Pokemon_CreatePersonalityWithGenderAndNature(monSpecies, gender, nature);
+        personality = Pokemon_CreatePersonalityWithGenderAndNature(species, gender, nature);
     }
 
-    Pokemon_InitWith(mon, monSpecies, monLevel, monIVs, TRUE, monPersonality, OTID_NOT_SET, 0);
+    Pokemon_InitWith(mon, species, level, monIVs, TRUE, personality, OTID_NOT_SET, 0);
 }
 
-u32 Pokemon_CreatePersonalityWithGenderAndNature(u16 monSpecies, u8 gender, u8 nature)
+u32 Pokemon_CreatePersonalityWithGenderAndNature(u16 species, u8 gender, u8 nature)
 {
-    u8 monGenderChance = SpeciesData_GetSpeciesValue(monSpecies, SPECIES_DATA_GENDER_RATIO);
+    u8 genderChance = SpeciesData_GetSpeciesValue(species, SPECIES_DATA_GENDER_RATIO);
 
     u32 result;
-    switch (monGenderChance) {
+    switch (genderChance) {
     case GENDER_RATIO_MALE_ONLY:
     case GENDER_RATIO_FEMALE_ONLY:
     case GENDER_RATIO_NO_GENDER:
@@ -532,7 +531,7 @@ u32 Pokemon_CreatePersonalityWithGenderAndNature(u16 monSpecies, u8 gender, u8 n
         break;
     default:
         if (gender == GENDER_MALE) {
-            result = 25 * ((monGenderChance / 25) + 1);
+            result = 25 * ((genderChance / 25) + 1);
             result += nature;
         } else {
             result = nature;
@@ -544,10 +543,10 @@ u32 Pokemon_CreatePersonalityWithGenderAndNature(u16 monSpecies, u8 gender, u8 n
 }
 
 // only used when encountering a roamer
-void Pokemon_InitAndCalcStats(Pokemon *mon, u16 monSpecies, u8 monLevel, u32 monCombinedIVs, u32 monPersonality)
+void Pokemon_InitAndCalcStats(Pokemon *mon, u16 species, u8 level, u32 combinedIVs, u32 personality)
 {
-    Pokemon_InitWith(mon, monSpecies, monLevel, 0, TRUE, monPersonality, OTID_NOT_SET, 0);
-    Pokemon_SetValue(mon, MON_DATA_COMBINED_IVS, &monCombinedIVs);
+    Pokemon_InitWith(mon, species, level, 0, TRUE, personality, OTID_NOT_SET, 0);
+    Pokemon_SetValue(mon, MON_DATA_COMBINED_IVS, &combinedIVs);
     Pokemon_CalcLevelAndStats(mon);
 }
 
@@ -4047,9 +4046,9 @@ void Pokemon_FromBoxPokemon(BoxPokemon *boxMon, Pokemon *mon)
 
     Pokemon_SetValue(mon, MON_DATA_BALL_CAPSULE_ID, &zero);
 
-    BallCapsule v2;
-    MI_CpuClearFast(&v2, sizeof(BallCapsule));
-    Pokemon_SetValue(mon, MON_DATA_BALL_CAPSULE, &v2);
+    BallCapsule capsule;
+    MI_CpuClearFast(&capsule, sizeof(BallCapsule));
+    Pokemon_SetValue(mon, MON_DATA_BALL_CAPSULE, &capsule);
 
     Pokemon_CalcLevelAndStats(mon);
 }
@@ -5039,27 +5038,26 @@ BOOL Pokemon_IsBannedFromBattleFrontier(Pokemon *mon)
     return Pokemon_IsOnBattleFrontierBanlist(species);
 }
 
-BOOL sub_0207884C(BoxPokemon *boxMon, TrainerInfo *param1, enum HeapID heapID)
+BOOL BoxPokemon_BelongsToTrainer(BoxPokemon *boxMon, TrainerInfo *trainerInfo, enum HeapID heapID)
 {
-    u32 v0 = TrainerInfo_ID(param1);
-    u32 monOTID = BoxPokemon_GetValue(boxMon, MON_DATA_OT_ID, NULL);
-    u32 v2 = TrainerInfo_Gender(param1);
+    u32 otID = TrainerInfo_ID(trainerInfo);
+    u32 monOtID = BoxPokemon_GetValue(boxMon, MON_DATA_OT_ID, NULL);
+    u32 otGender = TrainerInfo_Gender(trainerInfo);
     u32 monOtGender = BoxPokemon_GetValue(boxMon, MON_DATA_OT_GENDER, NULL);
-    String *v4 = TrainerInfo_NameNewString(param1, heapID);
-    // TODO enum/const value?
-    String *v5 = String_Init(8, heapID);
-    BOOL v6 = FALSE;
+    String *otName = TrainerInfo_NameNewString(trainerInfo, heapID);
+    String *monOtName = String_Init(TRAINER_NAME_LEN + 1, heapID);
+    BOOL belongs = FALSE;
 
-    BoxPokemon_GetValue(boxMon, MON_DATA_OT_NAME_STRING, v5);
+    BoxPokemon_GetValue(boxMon, MON_DATA_OT_NAME_STRING, monOtName);
 
-    if (v0 == monOTID && v2 == monOtGender && String_Compare(v4, v5) == 0) {
-        v6 = TRUE;
+    if (otID == monOtID && otGender == monOtGender && String_Compare(otName, monOtName) == 0) {
+        belongs = TRUE;
     }
 
-    String_Free(v5);
-    String_Free(v4);
+    String_Free(monOtName);
+    String_Free(otName);
 
-    return v6;
+    return belongs;
 }
 
 // Mapping to Back Sprites order. Returns player if not otherwise defined

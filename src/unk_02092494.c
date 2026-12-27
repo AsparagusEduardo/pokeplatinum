@@ -24,7 +24,7 @@ static void InitializeSpecialMetInfoString(PokemonInfoDisplayStruct *param0, int
 static void InitializeIVsString(PokemonInfoDisplayStruct *param0);
 static void InitializeFlavorAffinityString(PokemonInfoDisplayStruct *param0);
 static void InitializeFriendshipLevelString(PokemonInfoDisplayStruct *param0);
-static void AssignTrainerInfoToBoxPokemon(BoxPokemon *boxMon, TrainerInfo *param1, enum HeapID heapID);
+static void BoxPokemon_SetOriginalTrainerInfo(BoxPokemon *boxMon, TrainerInfo *param1, enum HeapID heapID);
 static void BoxPokemon_SetMetLocationAndDate(BoxPokemon *boxMon, int metLocation, int isHatch);
 static void BoxPokemon_ResetMetLocationAndDate(BoxPokemon *boxMon, int isHatch);
 static void BoxPokemon_SetMetLevelToCurrentLevel(BoxPokemon *boxMon);
@@ -773,7 +773,7 @@ void UpdateBoxMonStatusAndTrainerInfo(BoxPokemon *boxMon, TrainerInfo *trainerIn
             BoxPokemon_ResetMetLocationAndDate(boxMon, TRUE);
         }
 
-        AssignTrainerInfoToBoxPokemon(boxMon, trainerInfo, heapID);
+        BoxPokemon_SetOriginalTrainerInfo(boxMon, trainerInfo, heapID);
         break;
     case 1:
         if (BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL) == FALSE) {
@@ -793,10 +793,10 @@ void UpdateBoxMonStatusAndTrainerInfo(BoxPokemon *boxMon, TrainerInfo *trainerIn
     case 3:
         BoxPokemon_SetMetLocationAndDate(boxMon, metLocation, FALSE);
         BoxPokemon_ResetMetLocationAndDate(boxMon, TRUE);
-        AssignTrainerInfoToBoxPokemon(boxMon, trainerInfo, heapID);
+        BoxPokemon_SetOriginalTrainerInfo(boxMon, trainerInfo, heapID);
         break;
     case 4:
-        if (sub_0207884C(boxMon, trainerInfo, heapID) == 1) {
+        if (BoxPokemon_BelongsToTrainer(boxMon, trainerInfo, heapID) == TRUE) {
             if (BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL) == FALSE) {
                 BoxPokemon_ResetMetLocationAndDate(boxMon, FALSE);
                 BoxPokemon_SetMetLocationAndDate(boxMon, metLocation, TRUE);
@@ -830,40 +830,38 @@ void UpdateBoxMonStatusAndTrainerInfo(BoxPokemon *boxMon, TrainerInfo *trainerIn
             metLocation = MetLocation_GetFromTextEntry(METLOC_TYPE_MYSTERY_GIFT, MYSTERY_GIFT_METLOC_FARAWAY_PLACE);
         }
 
-        if (sub_0207884C(boxMon, trainerInfo, heapID) == 0) {
-            {
-                int v0;
+        if (BoxPokemon_BelongsToTrainer(boxMon, trainerInfo, heapID) == FALSE) {
+            int value;
 
-                v0 = BoxPokemon_GetValue(boxMon, MON_DATA_MET_LOCATION, NULL);
-                BoxPokemon_SetValue(boxMon, MON_DATA_EGG_LOCATION, &v0);
+            value = BoxPokemon_GetValue(boxMon, MON_DATA_MET_LOCATION, NULL);
+            BoxPokemon_SetValue(boxMon, MON_DATA_EGG_LOCATION, &value);
 
-                v0 = BoxPokemon_GetValue(boxMon, MON_DATA_MET_YEAR, NULL);
-                BoxPokemon_SetValue(boxMon, MON_DATA_EGG_YEAR, &v0);
+            value = BoxPokemon_GetValue(boxMon, MON_DATA_MET_YEAR, NULL);
+            BoxPokemon_SetValue(boxMon, MON_DATA_EGG_YEAR, &value);
 
-                v0 = BoxPokemon_GetValue(boxMon, MON_DATA_MET_MONTH, NULL);
-                BoxPokemon_SetValue(boxMon, MON_DATA_EGG_MONTH, &v0);
+            value = BoxPokemon_GetValue(boxMon, MON_DATA_MET_MONTH, NULL);
+            BoxPokemon_SetValue(boxMon, MON_DATA_EGG_MONTH, &value);
 
-                v0 = BoxPokemon_GetValue(boxMon, MON_DATA_MET_DAY, NULL);
-                BoxPokemon_SetValue(boxMon, MON_DATA_EGG_DAY, &v0);
-            }
+            value = BoxPokemon_GetValue(boxMon, MON_DATA_MET_DAY, NULL);
+            BoxPokemon_SetValue(boxMon, MON_DATA_EGG_DAY, &value);
         }
 
         BoxPokemon_SetMetLocationAndDate(boxMon, metLocation, TRUE);
-        AssignTrainerInfoToBoxPokemon(boxMon, trainerInfo, heapID);
+        BoxPokemon_SetOriginalTrainerInfo(boxMon, trainerInfo, heapID);
         break;
     }
 }
 
-static void AssignTrainerInfoToBoxPokemon(BoxPokemon *boxMon, TrainerInfo *trainerInfo, enum HeapID heapID)
+static void BoxPokemon_SetOriginalTrainerInfo(BoxPokemon *boxMon, TrainerInfo *trainerInfo, enum HeapID heapID)
 {
-    int v0 = TrainerInfo_ID(trainerInfo);
-    int v1 = TrainerInfo_Gender(trainerInfo);
-    String *v2 = TrainerInfo_NameNewString(trainerInfo, heapID);
+    int otID = TrainerInfo_ID(trainerInfo);
+    int otGender = TrainerInfo_Gender(trainerInfo);
+    String *otName = TrainerInfo_NameNewString(trainerInfo, heapID);
 
-    BoxPokemon_SetValue(boxMon, MON_DATA_OT_ID, &v0);
-    BoxPokemon_SetValue(boxMon, MON_DATA_OT_GENDER, &v1);
-    BoxPokemon_SetValue(boxMon, MON_DATA_OT_NAME_STRING, v2);
-    String_Free(v2);
+    BoxPokemon_SetValue(boxMon, MON_DATA_OT_ID, &otID);
+    BoxPokemon_SetValue(boxMon, MON_DATA_OT_GENDER, &otGender);
+    BoxPokemon_SetValue(boxMon, MON_DATA_OT_NAME_STRING, otName);
+    String_Free(otName);
 }
 
 static void BoxPokemon_SetMetLocationAndDate(BoxPokemon *boxMon, int metLocation, int isHatch)

@@ -984,7 +984,7 @@ void GBABoxPokemon_ToBoxMon(GBABoxPokemon *gbaBoxMon, BoxPokemon *boxMon)
 
     if (BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, NULL) == SPECIES_UNOWN) {
         value = GBABoxPokemon_GetData(gbaBoxMon, GBA_MON_DATA_PERSONALITY, NULL);
-        value = (((value & 0x3000000) >> 18) | ((value & 0x30000) >> 12) | ((value & 0x300) >> 6) | (value & 0x3)) % 28;
+        value = Personality_GetUnownLetter(value);
 
         BoxPokemon_SetValue(boxMon, MON_DATA_FORM, (u8 *)&value);
     }

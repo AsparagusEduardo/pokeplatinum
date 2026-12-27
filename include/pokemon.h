@@ -127,11 +127,11 @@ BOOL BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon);
  */
 BOOL BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, BOOL encrypt);
 
-void Pokemon_InitWith(Pokemon *mon, int monSpecies, int monLevel, int monIVs, BOOL useMonPersonalityParam, u32 monPersonality, int monOTIDSource, u32 monOTID);
-void sub_02074044(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 monNature);
-void sub_02074088(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 gender, u8 param5, u8 param6);
-u32 Pokemon_CreatePersonalityWithGenderAndNature(u16 monSpecies, u8 gender, u8 nature);
-void Pokemon_InitAndCalcStats(Pokemon *mon, u16 monSpecies, u8 monLevel, u32 monCombinedIVs, u32 monPersonality);
+void Pokemon_InitWith(Pokemon *mon, int species, int level, int monIVs, BOOL usePersonalityParam, u32 personality, int otIDSource, u32 otID);
+void Pokemon_InitWithNature(Pokemon *mon, u16 species, u8 level, u8 monIVs, u8 nature);
+void Pokemon_InitWithGenderNatureLetter(Pokemon *mon, u16 species, u8 level, u8 monIVs, u8 gender, u8 nature, u8 letter);
+u32 Pokemon_CreatePersonalityWithGenderAndNature(u16 species, u8 gender, u8 nature);
+void Pokemon_InitAndCalcStats(Pokemon *mon, u16 species, u8 level, u32 combinedIVs, u32 personality);
 
 /**
  * @brief Calculates and stores the current level and stats for a given Pokemon based on its IVs, EVs etc.
@@ -847,7 +847,7 @@ void sub_020780C4(Pokemon *mon, u32 monPersonality);
 BOOL Pokemon_IsOnBattleFrontierBanlist(u16 species);
 u16 Pokemon_GetBattleFrontierBanlistEntry(u8 index);
 BOOL Pokemon_IsBannedFromBattleFrontier(Pokemon *mon);
-BOOL sub_0207884C(BoxPokemon *boxMon, TrainerInfo *param1, enum HeapID heapID);
+BOOL BoxPokemon_BelongsToTrainer(BoxPokemon *boxMon, TrainerInfo *param1, enum HeapID heapID);
 int SpriteSystem_TrainerClassBackSpriteIndex(enum TrainerClass trainerClass);
 void Pokemon_ClearBallCapsuleData(Pokemon *mon);
 void BoxPokemon_RestorePP(BoxPokemon *boxMon);
@@ -918,5 +918,10 @@ void PokemonSprite_LoadShadowSize(NARC *narc, u8 *shadowSize, u16 species);
 BOOL Pokemon_SetBallSeal(int param0, Pokemon *mon, enum HeapID heapID);
 void Pokemon_ToRecordedPokemon(Pokemon *mon, RecordedPokemon *recMon);
 void Pokemon_FromRecordedPokemon(RecordedPokemon *recMon, Pokemon *mon);
+
+static inline u32 Personality_GetUnownLetter(u32 personality)
+{
+    return (((personality & 0x3000000) >> 18) | ((personality & 0x30000) >> 12) | ((personality & 0x300) >> 6) | (personality & 0x3)) % UNOWN_FORM_COUNT;
+}
 
 #endif // POKEPLATINUM_POKEMON_H
