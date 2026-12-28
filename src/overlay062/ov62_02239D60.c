@@ -1029,14 +1029,14 @@ static void ov62_0223ADC0(UnkStruct_0208C06C *param0, int param1)
     Window *v1;
     String *v2;
     int v3;
-    int v4;
+    int species;
     u16 v5[255];
 
     v1 = &v0->unk_1B4[0];
     Window_FillTilemap(v1, Unk_ov62_02248D78[0]);
-    v4 = v0->unk_04.unk_28[param1];
+    species = v0->unk_04.unk_28[param1];
 
-    if (v4 == 0) {
+    if (species == SPECIES_NONE) {
         Window_ScheduleCopyToVRAM(v1);
         return;
     }
@@ -1044,10 +1044,10 @@ static void ov62_0223ADC0(UnkStruct_0208C06C *param0, int param1)
     v2 = String_Init(255, HEAP_ID_102);
 
     if (ov62_0223ADB0(v0->unk_04.unk_154, (1 << v0->unk_1B0)) == 1) {
-        v4 = SPECIES_EGG;
+        species = SPECIES_EGG;
     }
 
-    MessageLoader_GetSpeciesName(v4, HEAP_ID_102, v5);
+    MessageLoader_GetSpeciesName(species, HEAP_ID_102, v5);
     String_CopyChars(v2, v5);
 
     v3 = ov62_0223429C(v1, v2);

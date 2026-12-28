@@ -472,10 +472,10 @@ static void ov62_0223D160(UnkStruct_0208C06C *a0)
         StringTemplate_SetString(r6, 0, sp1c, 0, 1, GAME_LANGUAGE);
         break;
     case 1:
-        int sp24 = RecordedTrainerProfile_GetBirthMonth(r5->unk_88C[0]);
+        int month = RecordedTrainerProfile_GetBirthMonth(r5->unk_88C[0]);
         r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, pl_msg_00000010_00086);
         sp1c = String_Init(0xff, HEAP_ID_102);
-        StringTemplate_SetMonthName(r6, 0, sp24);
+        StringTemplate_SetMonthName(r6, 0, month);
         break;
     case 2:
         int species = RecordedTrainerProfile_GetFavoriteSpecies(r5->unk_88C[0]);

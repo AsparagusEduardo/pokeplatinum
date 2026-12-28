@@ -432,7 +432,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
         StringTemplate_ClearArgs(v9);
 
         {
-            int v12 = RecordedTrainerProfile_GetBirthMonth(v11);
+            int month = RecordedTrainerProfile_GetBirthMonth(v11);
 
             v10 = &param0->unk_0C[2];
             v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_BirthMonth);
@@ -440,7 +440,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
             ov62_022349A8(param1, v7);
             v8 = String_Init(255, HEAP_ID_102);
 
-            StringTemplate_SetMonthName(v9, 0, v12);
+            StringTemplate_SetMonthName(v9, 0, month);
             StringTemplate_Format(v9, v8, v6);
 
             Window_FillTilemap(v10, 0x00);
@@ -986,15 +986,15 @@ void ov62_02232778(UnkStruct_ov62_02233310 *param0, UnkStruct_0208C06C *param1, 
             StringTemplate_SetString(v7, 1, v5, 0, 1, GAME_LANGUAGE);
             break;
         case 1:
-            int v16 = param0->unk_28->unk_00[v0].unk_04;
+            int month = param0->unk_28->unk_00[v0].unk_04;
             v5 = String_Init(255, HEAP_ID_102);
-            StringTemplate_SetMonthName(v7, 1, v16);
+            StringTemplate_SetMonthName(v7, 1, month);
             break;
         case 2:
             u16 v17[255];
-            int v18 = param0->unk_28->unk_00[v0].unk_04;
+            int species = param0->unk_28->unk_00[v0].unk_04;
             v5 = String_Init(255, HEAP_ID_102);
-            MessageLoader_GetSpeciesName(v18, HEAP_ID_102, v17);
+            MessageLoader_GetSpeciesName(species, HEAP_ID_102, v17);
             String_CopyChars(v5, v17);
             StringTemplate_SetString(v7, 1, v5, 0, 1, GAME_LANGUAGE);
             break;
@@ -1170,15 +1170,15 @@ int ov62_02232C78(UnkStruct_ov62_02233310 *a0, UnkStruct_0208C06C *a1, int a2, i
             StringTemplate_SetString(r5, 1, sp4c, 0, 1, GAME_LANGUAGE);
             break;
         case 1:
-            int sp30 = a0->unk_28->unk_00[i].unk_04;
+            int month = a0->unk_28->unk_00[i].unk_04;
             sp4c = String_Init(255, HEAP_ID_102);
-            StringTemplate_SetMonthName(r5, 1, sp30);
+            StringTemplate_SetMonthName(r5, 1, month);
             break;
         case 2:
             charcode_t sp6c[255];
-            int sp2c = a0->unk_28->unk_00[i].unk_04;
+            int species = a0->unk_28->unk_00[i].unk_04;
             sp4c = String_Init(255, HEAP_ID_102);
-            MessageLoader_GetSpeciesName(sp2c, HEAP_ID_102, sp6c);
+            MessageLoader_GetSpeciesName(species, HEAP_ID_102, sp6c);
             String_CopyChars(sp4c, sp6c);
             StringTemplate_SetString(r5, 1, sp4c, 0, 1, GAME_LANGUAGE);
             break;
