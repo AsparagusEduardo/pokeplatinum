@@ -357,13 +357,13 @@ static void PlayerAvatar_RequestStatePoketch(PlayerAvatar *playerAvatar)
     int v1 = PLAYER_AVATAR_POKETCH;
 
     if (PlayerAvatar_MapDistortionState(playerAvatar) != AVATAR_DISTORTION_STATE_NONE) {
-        v1 = PLAYER_AVATAR_27;
+        v1 = PLAYER_AVATAR_DISTORTION_WORLD_POKETCH;
     } else {
         MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
 
         if (PersistedMapFeatures_IsCurrentDynamicMap(fieldSystem, DYNAMIC_MAP_FEATURES_HEARTHOME_GYM) == 1) {
-            v1 = PLAYER_AVATAR_30;
+            v1 = PLAYER_AVATAR_HEARTHOME_GYM_POKETCH;
         }
     }
 
@@ -377,13 +377,13 @@ static void PlayerAvatar_RequestStateSave(PlayerAvatar *playerAvatar)
     int v1 = PLAYER_AVATAR_SAVE;
 
     if (PlayerAvatar_MapDistortionState(playerAvatar) != AVATAR_DISTORTION_STATE_NONE) {
-        v1 = PLAYER_AVATAR_26;
+        v1 = PLAYER_AVATAR_DISTORTION_WORLD_SAVE;
     } else {
         MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
 
         if (PersistedMapFeatures_IsCurrentDynamicMap(fieldSystem, DYNAMIC_MAP_FEATURES_HEARTHOME_GYM) == 1) {
-            v1 = PLAYER_AVATAR_29;
+            v1 = PLAYER_AVATAR_HEARTHOME_GYM_SAVE;
         }
     }
 

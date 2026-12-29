@@ -22,13 +22,13 @@
 #include "overworld_anim_manager.h"
 
 static PlayerAvatar *PlayerAvatar_Alloc(void);
-static void PlayerAvatar_Init(PlayerAvatar *playerAvatar, int param1, int param2, PlayerData *param3);
-static void PlayerAvatar_AddMapObject(PlayerAvatar *playerAvatar, const MapObjectManager *param1, int param2, int param3, int param4, int param5);
+static void PlayerAvatar_Init(PlayerAvatar *playerAvatar, int playerState, int gender, PlayerData *player);
+static void PlayerAvatar_AddMapObject(PlayerAvatar *playerAvatar, const MapObjectManager *mapObjMan, int sprite, int dir, int x, int z);
 static MapObject *MapObjectMan_GetPlayerMapObjectCheckNull(const MapObjectManager *mapObjMan);
-static void PlayerAvatar_TurnOnMovementFlagBits(PlayerAvatar *playerAvatar, u32 param1);
-static void PlayerAvatar_ClearMovementFlag(PlayerAvatar *playerAvatar, u32 param1);
-static u32 PlayerAvatar_GetMovementFlag(PlayerAvatar *playerAvatar, u32 param1);
-static void PlayerAvatar_SetPlayerData(PlayerAvatar *playerAvatar, PlayerData *param1);
+static void PlayerAvatar_TurnOnMovementFlagBits(PlayerAvatar *playerAvatar, u32 flag);
+static void PlayerAvatar_ClearMovementFlag(PlayerAvatar *playerAvatar, u32 flag);
+static u32 PlayerAvatar_GetMovementFlag(PlayerAvatar *playerAvatar, u32 flag);
+static void PlayerAvatar_SetPlayerData(PlayerAvatar *playerAvatar, PlayerData *player);
 static u32 PlayerData_GetAvatarState(PlayerData *player);
 static void PlayerData_SetAvatarState(PlayerData *player, u32 state);
 static void PlayerAvatar_PlayerData_SetAvatarState(PlayerAvatar *playerAvatar, u32 state);
@@ -849,8 +849,7 @@ void PlayerAvatar_SetHeightCalculationEnabledAndUpdate(PlayerAvatar *playerAvata
  */
 int Player_GetSpriteFromStateAndGender(int playerState, int gender)
 {
-    // TODO: Some OBJ_EVENT_GFX_ constants are being worked on by a different contributor, will need to add the missing constants once those get expanded
-    if (gender == 0) {
+    if (gender == GENDER_MALE) {
         switch (playerState) {
         case PLAYER_AVATAR_WALKING:
             return OBJ_EVENT_GFX_PLAYER_M;
@@ -878,16 +877,16 @@ int Player_GetSpriteFromStateAndGender(int playerState, int gender)
             return OBJ_EVENT_GFX_DIST_WORLD_PLAYER_M;
         case PLAYER_AVATAR_DISTORTION_WORLD_SURF:
             return OBJ_EVENT_GFX_DIST_WORLD_PLAYER_M_SURF;
-        case PLAYER_AVATAR_26:
-            return 0x10c;
-        case PLAYER_AVATAR_27:
-            return 0x10e;
+        case PLAYER_AVATAR_DISTORTION_WORLD_SAVE:
+            return OBJ_EVENT_GFX_DIST_WORLD_PLAYER_M_SAVE;
+        case PLAYER_AVATAR_DISTORTION_WORLD_POKETCH:
+            return OBJ_EVENT_GFX_DIST_WORLD_PLAYER_M_POKETCH;
         case PLAYER_AVATAR_HEARTHOME_GYM:
             return OBJ_EVENT_GFX_PLAYER_M_HEARTHOME_GYM;
-        case PLAYER_AVATAR_29:
-            return 0x110;
-        case PLAYER_AVATAR_30:
-            return 0x112;
+        case PLAYER_AVATAR_HEARTHOME_GYM_SAVE:
+            return OBJ_EVENT_GFX_PLAYER_M_SAVE_HEARTHOME_GYM;
+        case PLAYER_AVATAR_HEARTHOME_GYM_POKETCH:
+            return OBJ_EVENT_GFX_PLAYER_M_POKETCH_HEARTHOME_GYM;
         }
     } else {
         switch (playerState) {
@@ -917,16 +916,16 @@ int Player_GetSpriteFromStateAndGender(int playerState, int gender)
             return OBJ_EVENT_GFX_DIST_WORLD_PLAYER_F;
         case PLAYER_AVATAR_DISTORTION_WORLD_SURF:
             return OBJ_EVENT_GFX_DIST_WORLD_PLAYER_F_SURF;
-        case PLAYER_AVATAR_26:
-            return 0x10d;
-        case PLAYER_AVATAR_27:
-            return 0x10f;
+        case PLAYER_AVATAR_DISTORTION_WORLD_SAVE:
+            return OBJ_EVENT_GFX_DIST_WORLD_PLAYER_F_SAVE;
+        case PLAYER_AVATAR_DISTORTION_WORLD_POKETCH:
+            return OBJ_EVENT_GFX_DIST_WORLD_PLAYER_F_POKETCH;
         case PLAYER_AVATAR_HEARTHOME_GYM:
             return OBJ_EVENT_GFX_PLAYER_F_HEARTHOME_GYM;
-        case PLAYER_AVATAR_29:
-            return 0x111;
-        case PLAYER_AVATAR_30:
-            return 0x113;
+        case PLAYER_AVATAR_HEARTHOME_GYM_SAVE:
+            return OBJ_EVENT_GFX_PLAYER_F_SAVE_HEARTHOME_GYM;
+        case PLAYER_AVATAR_HEARTHOME_GYM_POKETCH:
+            return OBJ_EVENT_GFX_PLAYER_F_POKETCH_HEARTHOME_GYM;
         }
     }
 
