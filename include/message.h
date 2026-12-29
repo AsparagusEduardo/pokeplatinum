@@ -39,18 +39,18 @@ enum MessageLoaderMode {
  * @brief Load a message file out of the given NARC.
  *
  * @param narcID
- * @param dataID    Index of the message data file in the NARC.
+ * @param bankID    Index of the message data file in the NARC.
  * @param heapID    Which heap will own the allocation.
  * @return Allocated message data.
  */
-MessageBank *MessageBank_Load(enum NarcID narcID, u32 param1, u32 heapID);
+MessageBank *MessageBank_Load(enum NarcID narcID, u32 bankID, u32 heapID);
 
 /**
  * @brief Free allocated message data back to the heap.
  *
- * @param msgData
+ * @param bank
  */
-void MessageBank_Free(MessageBank *param0);
+void MessageBank_Free(MessageBank *bank);
 
 /**
  * @brief Get an entry out of the pre-loaded message bank and copy it into the
